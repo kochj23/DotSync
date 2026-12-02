@@ -232,3 +232,21 @@ final class CloudProviderTests: XCTestCase {
         XCTAssertEqual(decoded.secretAccessKey, original.secretAccessKey)
     }
 }
+
+/// DOTSYNC_HOME demo mode: everything resolves under the demo home, and the only destination is a local folder.
+final class DotSyncDemoTests: XCTestCase {
+    override func tearDown() { unsetenv("DOTSYNC_HOME"); super.tearDown() }
+
+    func testDemoHomeAndLocalDestination() throws {
+        XCTAssertFalse(DotSyncDemo.isOn)
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent("dotsync-demo-home")
+        setenv("DOTSYNC_HOME", home.path, 1)
+        XCTAssertTrue(DotSyncDemo.isOn)
+        XCTAssertEqual(DotSyncDemo.homeDirectory.standardizedFileURL.path, home.standardizedFileURL.path)
+        let cfg = try XCTUnwrap(DotSyncDemo.providerConfig)
+        XCTAssertEqual(cfg.type, .iCloud)
+        XCTAssertEqual(cfg.bucket, home.deletingLastPathComponent().appendingPathComponent("DotSync-Destination").path)
+        XCTAssertTrue(cfg.bucket.hasPrefix("/"), "must be an absolute local folder, never an iCloud Drive name")
+        XCTAssertEqual(MachineInfo.current.hostname, "demo-mac")
+    }
+}

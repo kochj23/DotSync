@@ -16,7 +16,7 @@ class iCloudProvider: BaseCloudProvider, CloudStorageProtocol {
     override init(config: CloudProviderConfig, credentials: CloudCredentials?) {
         super.init(config: config, credentials: credentials)
 
-        let homeDir = fileManager.homeDirectoryForCurrentUser
+        let homeDir = DotSyncDemo.homeDirectory
 
         // Try multiple iCloud Drive paths (macOS versions vary)
         let possiblePaths = [
@@ -33,7 +33,7 @@ class iCloudProvider: BaseCloudProvider, CloudStorageProtocol {
         ]
 
         var iCloudDriveBase: URL?
-        for path in possiblePaths {
+        for path in (DotSyncDemo.isOn ? [] : possiblePaths) {   // demo: only the configured local folder
             if fileManager.fileExists(atPath: path.path) {
                 iCloudDriveBase = path
                 print("[iCloudProvider] ✅ Found iCloud Drive at: \(path.path)")

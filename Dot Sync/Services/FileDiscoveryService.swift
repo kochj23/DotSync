@@ -16,7 +16,7 @@ class FileDiscoveryService: ObservableObject {
     @Published var isScanning = false
 
     private let fileManager = FileManager.default
-    private let homeDirectory = FileManager.default.homeDirectoryForCurrentUser
+    private let homeDirectory = DotSyncDemo.homeDirectory
 
     // MARK: - File Patterns
 

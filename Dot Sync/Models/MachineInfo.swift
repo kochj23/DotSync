@@ -43,8 +43,8 @@ struct MachineInfo: Codable, Identifiable {
 
     static var current: MachineInfo {
         let host = Host.current()
-        let hostname = host.localizedName ?? host.name ?? "Unknown"
-        let username = NSUserName()
+        let hostname = DotSyncDemo.isOn ? "demo-mac" : (host.localizedName ?? host.name ?? "Unknown")
+        let username = DotSyncDemo.isOn ? "demo" : NSUserName()
         let osVersion = ProcessInfo.processInfo.operatingSystemVersionString
 
         // Generate stable machine ID from hardware UUID

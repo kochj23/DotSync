@@ -37,10 +37,19 @@ class SyncEngine: ObservableObject {
 
     private var cloudProvider: CloudStorageProtocol?
 
+    init() {
+        if let demo = DotSyncDemo.providerConfig { configure(provider: demo, credentials: nil) }
+    }
+
     // MARK: - Configuration
 
     /// Set cloud provider
     func configure(provider: CloudProviderConfig, credentials: CloudCredentials?) {
+        if let demo = DotSyncDemo.providerConfig {   // demo: local folder only, never a real provider
+            currentProvider = demo
+            cloudProvider = iCloudProvider(config: demo, credentials: nil)
+            return
+        }
         currentProvider = provider
 
         switch provider.type {
@@ -141,7 +150,7 @@ class SyncEngine: ObservableObject {
                 let priority = FileDiscoveryService.shared.determinePriority(for: filename, category: category)
 
                 // Determine local home directory path for this file
-                let homeDir = FileManager.default.homeDirectoryForCurrentUser.path
+                let homeDir = DotSyncDemo.homeDirectory.path
                 let localPath = "\(homeDir)/\(filename)"
 
                 // Create ConfigFile representation of remote file

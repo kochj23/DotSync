@@ -136,3 +136,21 @@ struct CloudCredentials: Codable {
                         username: nil, password: nil, serverAddress: nil, sharePath: nil, refreshToken: nil)
     }
 }
+
+// MARK: - Demo mode (DOTSYNC_HOME=/path/to/demo-home)
+
+/// Demo mode: discovery, the credential scan and diffs read only DOTSYNC_HOME, and every sync goes to a local folder
+/// next to it (`DotSync-Destination`), whatever provider is chosen. No cloud provider is ever constructed.
+enum DotSyncDemo {
+    static var home: URL? {
+        guard let p = ProcessInfo.processInfo.environment["DOTSYNC_HOME"], !p.isEmpty else { return nil }
+        return URL(fileURLWithPath: p, isDirectory: true)
+    }
+    static var isOn: Bool { home != nil }
+    static var homeDirectory: URL { home ?? FileManager.default.homeDirectoryForCurrentUser }
+    static var destination: URL? { home?.deletingLastPathComponent().appendingPathComponent("DotSync-Destination") }
+    static var providerConfig: CloudProviderConfig? {
+        destination.map { CloudProviderConfig(type: .iCloud, name: "Local folder (demo)", bucket: $0.path) }
+    }
+}
+

@@ -15,6 +15,17 @@ back to built-in rules.**
 
 ---
 
+<!-- watch-it-play:start -->
+## See it in action
+
+A narrated tour of DotSync (Nova's AI voice; all data on screen is synthetic sample data).
+
+**[DotSync: sync Mac dotfiles with a credential scan and conflict diffs](https://www.youtube.com/watch?v=3ogqh5wLlhA)**
+
+<a href="https://www.youtube.com/watch?v=3ogqh5wLlhA"><img src="https://img.youtube.com/vi/3ogqh5wLlhA/hqdefault.jpg" width="640" alt="DotSync: sync Mac dotfiles with a credential scan and conflict diffs"></a>
+
+<!-- watch-it-play:end -->
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -430,6 +441,17 @@ On your primary machine, set the role to **Master**. All other machines should b
 The role is stored locally per machine and can be changed at any time in Preferences.
 
 ---
+
+## Demo mode
+
+`DOTSYNC_HOME=/path/to/folder` points discovery, the credential scan and diffs at that folder instead of your
+home folder. Every sync then goes to a local folder next to it (`DotSync-Destination`), whatever provider is
+chosen: no cloud provider is ever constructed. The machine shows as `demo-mac`. The demo video was recorded
+this way, with a fake home folder and AWS's documented example key.
+
+```bash
+open --env DOTSYNC_HOME=/tmp/demo-home -a "Dot Sync"
+```
 
 ## Security
 
